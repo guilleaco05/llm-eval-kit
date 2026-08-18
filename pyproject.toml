@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-eval-kit"
+version = "1.0.0"
+description = "A lightweight, developer-first testing and evaluation framework for LLM outputs, prompt regressions, and JSON schema assertions."
+readme = "README.md"
+authors = [{ name = "Guillermo Acosta Saborido", email = "guillesabor@hotmail.com" }]
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "pydantic>=2.0.0",
+    "requests>=2.28.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+llm-eval = "llm_eval.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
